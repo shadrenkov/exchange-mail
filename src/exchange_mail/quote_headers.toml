@@ -1,0 +1,20 @@
+# Reply boundaries in plain text, Markdown block quotes and Outlook HTML.
+strong = [
+  '^[>\s]*\**From\**\s*:\s*\**\s*\S',
+  '^[>\s]*On .{5,80}\bwrote:\s*\**\s*$',
+  '^[>\s]*\**\s*-{2,}\s*Original Message',
+]
+
+# A line of punctuation alone is ambiguous. Look for a nearby header.
+field = [
+  '^[>\s]*\**(?:from|sent|to|cc|bcc|subject|date|sender)\**\s*:\s*\**\s*\S',
+]
+separator = '^[>\s]*\**\s*[_\-*]{10,}\s*\**\s*$'
+separator_lookahead = 4
+
+# Inline answers may occur below the boundary. Tell the client to read the full message.
+points_into_quotation = [
+  '(?:see|my)\s+(?:comments?|answers?|replies)\s+(?:below|inline)',
+  'comments?\s+inline',
+  'answers?\s+inline',
+]

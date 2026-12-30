@@ -1,0 +1,46 @@
+# make start creates mailbox/config.toml. Edit only the private copy.
+# Global settings must appear before the first table.
+calendar_timezone = "UTC"   # Use an IANA time zone such as "America/New_York".
+poll_interval_seconds = 60
+backfill_days = 7
+
+# The HTTP and MCP endpoints share one loopback port and a generated secret.
+serve_mcp = true
+mcp_port = 8765
+
+# Only convert attachments from explicitly listed sender domains.
+trusted_sender_domains = []
+# ews_ca_bundle = "ca-bundle.pem"
+semantic_search = false
+
+# Reply-all is opt-in. Every recipient must appear in this list.
+reply_from_mcp = false
+reply_from_telegram = false
+reply_allowed_recipients = []
+reply_limit_per_day = 5
+
+# Repeat this table to collect from another account.
+[[mailbox]]
+address = "user@example.com"
+ews_url = "https://mail.example.com/EWS/Exchange.asmx"
+username = 'EXAMPLE\user'
+password = 'REPLACE_WITH_PASSWORD'
+
+# Optional Telegram bot. Replace both placeholders before uncommenting.
+# [[action]]
+# type = "telegram"
+# name = "alerts"
+# token = "REPLACE_WITH_BOT_TOKEN"
+# allowed_accounts = [0]  # Replace 0 with your numeric Telegram user ID.
+
+# Optional notification rule. Enable the action above first.
+# [[filter]]
+# name = "release_updates"
+# field = "subject"
+# operator = "in_list"
+# values = ["release notes"]
+
+# [[rule]]
+# name = "Releases"
+# filters = ["release_updates"]
+# actions = ["alerts"]

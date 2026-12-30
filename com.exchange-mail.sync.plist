@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- make enable installs a copy with absolute paths for this checkout. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.exchange-mail.sync</string>
+
+    <!-- .venv/bin/exchange-mail, not .venv/bin/python: the same interpreter under a name
+         of its own, so Activity Monitor, `ps` and the firewall and privacy prompts all say
+         `exchange-mail` instead of `Python`. `make install` makes it; see
+         scripts/name-the-process.sh for why a symlink would not do. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>@SERVICE@</string>
+        <string>-m</string>
+        <string>exchange_mail</string>
+    </array>
+
+    <!-- The only setting that decides where config.toml, mail.db and sync.log live.
+         Moving the service — including to a system-wide daemon later — is a change
+         here, not a change in the code. -->
+    <key>WorkingDirectory</key>
+    <string>@WORKDIR@</string>
+
+    <!-- Decimal 63 is octal 077. Keep new files private. -->
+    <key>Umask</key>
+    <integer>63</integer>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Restart if the process dies. A crash mid-cycle costs nothing: the sync cookie
+         is written after the messages it covers, so the next run replays and the store
+         drops the duplicates. -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Crashes before logging is configured would otherwise vanish. Everything the
+         service means to say goes to sync.log in the working directory. -->
+    <key>StandardErrorPath</key>
+    <string>@WORKDIR@/launchd.err</string>
+</dict>
+</plist>

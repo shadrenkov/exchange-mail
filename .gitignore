@@ -1,0 +1,33 @@
+# Runtime data and local credentials
+mailbox/
+run/
+config.toml
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.pem
+*.key
+*.p12
+attachment_secret
+service.lock
+attachments/
+models/
+
+# Python and build output
+__pycache__/
+*.py[cod]
+.venv/
+.python/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Local tools
+.claude/worktrees/
+.DS_Store
